@@ -25,53 +25,70 @@
         .swiper-hero img { max-width: 90%; max-height: 250px; border-radius: 12px; object-fit: contain; }
 
         /* --- TÍTULO --- */
-        .hero-section { text-align: center; padding: 20px 10px; }
+        .hero-section { text-align: center; padding: 30px 10px; }
         .hero-section h1 { 
-            font-family: var(--font-premium); font-size: clamp(1.8rem, 7vw, 3.5rem); 
+            font-family: var(--font-premium); font-size: clamp(2rem, 7vw, 4rem); 
             background: var(--gold-metallic); -webkit-background-clip: text; 
             -webkit-text-fill-color: transparent; font-style: italic; font-weight: 700;
         }
 
-        /* --- VITRINE --- */
+        /* --- GRADE DE PRODUTOS (WEB VS MOBILE) --- */
         .produtos-grid { 
-            display: block; /* Mudado de grid para block para evitar bugs de largura */
-            padding: 10px 15px 120px; 
-            max-width: 600px;
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+            padding: 20px 8% 120px; 
+            max-width: 1400px;
             margin: 0 auto;
         }
 
+        @media (max-width: 600px) {
+            .produtos-grid { 
+                grid-template-columns: 1fr; /* Um por linha no celular */
+                padding: 10px 20px 100px;
+                gap: 25px;
+            }
+            .card-produto { padding: 25px !important; }
+        }
+
         .card-produto { 
-            background: var(--bg-card); 
-            padding: 25px; 
-            text-align: center; 
-            border-radius: 20px; 
-            border: 1px solid #1a1a1a;
-            margin-bottom: 30px;
-            position: relative;
+            background: var(--bg-card); padding: 35px; text-align: center; 
+            border-radius: 20px; border: 1px solid #1a1a1a; position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
         /* --- CARROSSEL DO PRODUTO --- */
-        .swiper-produto { width: 100%; height: 280px; margin-bottom: 15px; }
+        .swiper-produto { width: 100%; height: 280px; margin-bottom: 20px; }
         .swiper-produto .swiper-slide { display: flex; justify-content: center; align-items: center; }
-        .swiper-produto img { max-height: 250px; max-width: 100%; object-fit: contain; }
+        .swiper-produto img { max-height: 260px; max-width: 100%; object-fit: contain; }
+        .swiper-produto .swiper-pagination-bullet-active { background: var(--gold-soft) !important; }
         
         .card-produto.indisponivel { opacity: 0.5; filter: grayscale(1); }
-        .selo-esgotado { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); background: rgba(212, 0, 0, 0.9); color: white; padding: 10px; width: 80%; font-weight: 700; z-index: 10; text-align: center; }
+        .selo-esgotado { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); background: rgba(212, 0, 0, 0.9); color: white; padding: 10px; width: 100%; font-weight: 700; z-index: 10; text-align: center; }
         
-        .preco { font-family: var(--font-premium); font-size: 2rem; color: var(--gold-soft); margin-bottom: 15px; display: block; }
-        .btn-adicionar { background: var(--gold-metallic); color: #000; border: none; padding: 18px; width: 100%; font-weight: 700; cursor: pointer; border-radius: 10px; text-transform: uppercase; }
+        .preco { font-family: var(--font-premium); font-size: 2.2rem; color: var(--gold-soft); margin-bottom: 20px; display: block; }
+        .btn-adicionar { background: var(--gold-metallic); color: #000; border: none; padding: 18px; width: 100%; font-weight: 700; cursor: pointer; border-radius: 10px; text-transform: uppercase; letter-spacing: 1px; }
 
-        /* --- SACOLA --- */
-        .cart-toggle { position: fixed; bottom: 30px; right: 20px; background: var(--gold-metallic); width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 2001; box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
-        .cart-toggle svg { width: 30px; height: 30px; fill: #000; }
-        .cart-count { position: absolute; top: 0; right: 0; background: #ff4444; color: white; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; font-size: 0.8rem; font-weight: bold; border: 2px solid #000; display: flex; justify-content: center; align-items: center; }
+        /* --- SACOLA E ANIMAÇÃO --- */
+        .cart-toggle { position: fixed; bottom: 30px; right: 25px; background: var(--gold-metallic); width: 75px; height: 75px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 2001; box-shadow: 0 10px 25px rgba(0,0,0,0.6); }
+        .cart-toggle svg { width: 35px; height: 35px; fill: #000; }
+        .cart-count { position: absolute; top: 0; right: 0; background: #ff4444; color: white; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; border: 2px solid #000; display: flex; justify-content: center; align-items: center; }
 
-        .cart-overlay { position: fixed; top: 0; right: -100%; width: 100%; max-width: 450px; height: 100vh; background: var(--bg-card); z-index: 4000; transition: 0.4s ease; padding: 25px; display: flex; flex-direction: column; overflow-y: auto; }
+        @keyframes shake { 0% { transform: rotate(0deg); } 25% { transform: rotate(15deg); } 50% { transform: rotate(-15deg); } 75% { transform: rotate(10deg); } 100% { transform: rotate(0deg); } }
+        .shake-animation { animation: shake 0.5s ease-in-out; }
+        
+        /* --- CONTEÚDO DA SACOLA --- */
+        .cart-overlay { position: fixed; top: 0; right: -100%; width: 100%; max-width: 450px; height: 100vh; background: var(--bg-card); z-index: 4000; transition: 0.4s ease; padding: 30px; display: flex; flex-direction: column; overflow-y: auto; }
         .cart-overlay.active { right: 0; }
+        .item-carrinho { display: flex; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid #222; font-size: 1.1rem; }
+        .btn-qtd { background: none; border: 1px solid var(--gold-soft); color: var(--gold-soft); width: 35px; height: 35px; border-radius: 6px; cursor: pointer; font-weight: bold; }
         
-        #cart-toast { position: fixed; bottom: 110px; right: 20px; background: var(--gold-metallic); color: #000; padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 0.9rem; z-index: 3000; opacity: 0; transition: 0.4s; pointer-events: none; }
+        .cart-input { width: 100%; background: #1a1a1a; color: white; border: 1px solid #333; padding: 15px; margin-bottom: 15px; border-radius: 8px; font-size: 1rem; font-family: var(--font-body); outline: none; }
+        .cart-input:focus { border-color: var(--gold-soft); }
+
+        #cart-toast { position: fixed; bottom: 120px; right: 25px; background: var(--gold-metallic); color: #000; padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 0.9rem; z-index: 3000; opacity: 0; transition: 0.4s; pointer-events: none; }
         #cart-toast.show { opacity: 1; transform: translateY(-10px); }
-        .info-retirada { background: #1a1a1a; padding: 12px; border-radius: 8px; border: 1px solid var(--gold-soft); margin-bottom: 15px; font-size: 0.9rem; }
+        .info-retirada { background: #1a1a1a; padding: 15px; border-radius: 8px; border: 1px solid var(--gold-soft); margin-bottom: 15px; font-size: 0.95rem; line-height: 1.5; color: #fff; }
     </style>
 </head>
 <body>
@@ -86,24 +103,24 @@
     <div class="backdrop" id="backdrop" onclick="toggleCart()" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 3000; display: none;"></div>
 
     <aside class="cart-overlay" id="cart-overlay">
-        <div class="cart-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #333; padding-bottom:10px;">
-            <h3 style="color:var(--gold-soft); font-family:var(--font-premium);">Sua Sacola</h3>
-            <span style="cursor:pointer; font-size:2.5rem; color:var(--gold-soft);" onclick="toggleCart()">&times;</span>
+        <div class="cart-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; border-bottom:1px solid #333; padding-bottom:15px;">
+            <h3 style="color:var(--gold-soft); font-family:var(--font-premium); font-size: 1.8rem;">Sua Sacola</h3>
+            <span style="cursor:pointer; font-size:3rem; color:var(--gold-soft); line-height:1;" onclick="toggleCart()">&times;</span>
         </div>
-        <div id="cart-items"></div>
-        <div id="checkout-form" style="display:none; margin-top: 20px; padding-bottom: 40px;">
+        <div id="cart-items" style="flex:1;"></div>
+        <div id="checkout-form" style="display:none; margin-top: 20px; padding-bottom: 40px; border-top: 1px solid #333; padding-top: 20px;">
             <input type="text" id="cliente-nome" class="cart-input" placeholder="Seu Nome">
             <select id="metodo-entrega" class="cart-input" onchange="updateCart()"><option value="none" selected disabled>Como quer receber?</option><option value="tele">Tele Entrega (+ R$ 15,00)</option><option value="retirada">Retirada no Local (Grátis)</option></select>
-            <div id="box-retirada" class="info-retirada" style="display:none;">📍 <b>Retirada:</b> Av. Bento Gonçalves, 4321</div>
+            <div id="box-retirada" class="info-retirada" style="display:none;">📍 <b>Endereço para Retirada:</b><br>Av. Bento Gonçalves, 4321</div>
             <div id="bloco-endereco" style="display:none;">
-                <input type="text" id="cep" class="cart-input" placeholder="CEP" maxlength="9" oninput="mascaraCEP(this)" onblur="buscaCEP()">
-                <input type="text" id="rua" class="cart-input" placeholder="Rua">
-                <div style="display:flex; gap:10px;"><input type="text" id="numero" class="cart-input" placeholder="Nº" style="width:30%;"><input type="text" id="bairro" class="cart-input" placeholder="Bairro" style="width:70%;"></div>
+                <input type="text" id="cep" class="cart-input" placeholder="CEP: 00000-000" maxlength="9" oninput="mascaraCEP(this)" onblur="buscaCEP()">
+                <input type="text" id="rua" class="cart-input" placeholder="Rua / Avenida">
+                <div style="display:flex; gap:10px;"><input type="text" id="numero" class="cart-input" placeholder="Nº" style="width:35%;"><input type="text" id="bairro" class="cart-input" placeholder="Bairro" style="width:65%;"></div>
                 <input type="text" id="cidade" class="cart-input" placeholder="Cidade">
             </div>
-            <select id="metodo-pagamento" class="cart-input"><option value="none" selected disabled>Forma de Pagamento</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão">Cartão (na entrega)</option></select>
-            <div style="display:flex; justify-content:space-between; font-size:1.6rem; margin:15px 0; font-weight: bold;"><span>Total:</span><span id="cart-total" style="color:var(--gold-soft);">R$ 0,00</span></div>
-            <button onclick="checkout()" style="background:#25D366; color:white; border:none; width:100%; padding:20px; font-weight:bold; cursor:pointer; border-radius:10px;">FINALIZAR NO WHATSAPP</button>
+            <select id="metodo-pagamento" class="cart-input"><option value="none" selected disabled>Qual a forma de pagamento?</option><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão">Cartão (na entrega)</option></select>
+            <div style="display:flex; justify-content:space-between; font-size:1.6rem; margin:20px 0; font-weight: bold;"><span>Total:</span><span id="cart-total" style="color:var(--gold-soft);">R$ 0,00</span></div>
+            <button onclick="checkout()" style="background:#25D366; color:white; border:none; width:100%; padding:22px; font-weight:bold; cursor:pointer; border-radius:12px; text-transform: uppercase; font-size: 1.1rem; font-family: var(--font-body);">FINALIZAR NO WHATSAPP</button>
         </div>
     </aside>
 
@@ -118,7 +135,7 @@
             <div class="swiper-pagination"></div>
         </div>
         <section class="hero-section"><h1>Cachaça do Tio Nan</h1></section>
-        <div id="vitrine" class="produtos-grid"><p style="text-align:center;">Carregando sabores...</p></div>
+        <div id="vitrine" class="produtos-grid"></div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
@@ -138,9 +155,15 @@
         async function buscaCEP() {
             const cep = document.getElementById('cep').value.replace(/\D/g, '');
             if (cep.length !== 8) return;
-            const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
-            const data = await res.json();
-            if (!data.erro) { document.getElementById('rua').value = data.logradouro; document.getElementById('bairro').value = data.bairro; document.getElementById('cidade').value = data.localidade; }
+            try {
+                const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                const data = await res.json();
+                if (!data.erro) { 
+                    document.getElementById('rua').value = data.logradouro; 
+                    document.getElementById('bairro').value = data.bairro; 
+                    document.getElementById('cidade').value = data.localidade;
+                }
+            } catch (e) {}
         }
 
         async function loadProducts() {
@@ -171,17 +194,15 @@
                                 </div>
                                 <div class="swiper-pagination"></div>
                             </div>
-                            <h3>${p.nome}</h3>
+                            <h3 style="margin-bottom:10px; font-size:1.4rem;">${p.nome}</h3>
                             <p class="preco">R$ ${p.preco.toFixed(2).replace('.', ',')}</p>
                             <button class="btn-adicionar" ${isOff ? 'disabled' : `onclick="add('${p.id}', '${p.nome}', ${p.preco})"`}>
-                                ${isOff ? 'Esgotado' : 'Adicionar à Sacola'}
+                                ${isOff ? 'Indisponível' : 'Adicionar à Sacola'}
                             </button>
                         </div>`;
                 });
-
                 new Swiper('.swiper-produto', { pagination: { el: '.swiper-pagination', clickable: true } });
-
-            } catch (err) { document.getElementById('vitrine').innerHTML = "Erro ao carregar."; }
+            } catch (err) {}
         }
 
         function toggleCart() { 
@@ -196,8 +217,9 @@
             updateCart();
             const toast = document.getElementById('cart-toast');
             toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2000);
-            document.getElementById('cart-btn').classList.add('shake-animation');
-            setTimeout(() => document.getElementById('cart-btn').classList.remove('shake-animation'), 500);
+            const btn = document.getElementById('cart-btn');
+            btn.classList.add('shake-animation');
+            setTimeout(() => btn.classList.remove('shake-animation'), 500);
         }
 
         function changeQtd(id, delta) {
@@ -209,10 +231,21 @@
         function updateCart() {
             const itemsCont = document.getElementById('cart-items'); const totalCont = document.getElementById('cart-total'); const badge = document.getElementById('badge'); const form = document.getElementById('checkout-form');
             const entrega = document.getElementById('metodo-entrega').value;
-            if (cart.length === 0) { itemsCont.innerHTML = '<p style="text-align:center; padding: 20px;">Sua sacola está vazia.</p>'; form.style.display = 'none'; badge.innerText = "0"; return; }
+            if (cart.length === 0) { itemsCont.innerHTML = '<p style="text-align:center; padding: 40px; color: #666;">Sua sacola está vazia.</p>'; form.style.display = 'none'; badge.innerText = "0"; return; }
             form.style.display = 'block'; itemsCont.innerHTML = '';
             let subtotal = 0, totalQtd = 0;
-            cart.forEach(i => { subtotal += i.price * i.qtd; totalQtd += i.qtd; itemsCont.innerHTML += `<div style="display:flex; justify-content:space-between; margin-bottom:15px; border-bottom:1px solid #222; padding-bottom:10px;"><div><b>${i.name}</b><br><small>R$ ${i.price.toFixed(2)}</small></div><div style="display:flex; align-items:center; gap:10px;"><button onclick="changeQtd('${i.id}', -1)" style="background:none; border:1px solid var(--gold-soft); color:var(--gold-soft); width:25px; border-radius:5px;">-</button><span>${i.qtd}</span><button onclick="changeQtd('${i.id}', 1)" style="background:none; border:1px solid var(--gold-soft); color:var(--gold-soft); width:25px; border-radius:5px;">+</button></div></div>`; });
+            cart.forEach(i => { 
+                subtotal += i.price * i.qtd; totalQtd += i.qtd; 
+                itemsCont.innerHTML += `
+                    <div class="item-carrinho">
+                        <div style="flex:1"><b>${i.name}</b><br><small style="color:var(--gold-soft);">R$ ${i.price.toFixed(2).replace('.', ',')}</small></div>
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <button class="btn-qtd" onclick="changeQtd('${i.id}', -1)">-</button>
+                            <span style="font-weight:700;">${i.qtd}</span>
+                            <button class="btn-qtd" onclick="changeQtd('${i.id}', 1)">+</button>
+                        </div>
+                    </div>`; 
+            });
             document.getElementById('bloco-endereco').style.display = (entrega === 'tele') ? 'block' : 'none';
             document.getElementById('box-retirada').style.display = (entrega === 'retirada') ? 'block' : 'none';
             if (entrega === 'tele') subtotal += 15;
@@ -224,11 +257,11 @@
             const nome = document.getElementById('cliente-nome').value;
             const entrega = document.getElementById('metodo-entrega').value;
             const pag = document.getElementById('metodo-pagamento').value;
-            if(!nome || entrega === "none" || pag === "none") return alert("Preencha todos os campos.");
-            let infoEntrega = (entrega === 'tele') ? `Tele (${document.getElementById('rua').value}, ${document.getElementById('numero').value}, ${document.getElementById('bairro').value} - ${document.getElementById('cidade').value})` : "Retirada (Av. Bento Gonçalves, 4321)";
-            let msg = `*PEDIDO - TIO NAN*\n👤 Nome: ${nome}\n`;
+            if(!nome || entrega === "none" || pag === "none") return alert("Preencha todos os campos para finalizar.");
+            let infoEntrega = (entrega === 'tele') ? `Tele Entrega (Endereço: ${document.getElementById('rua').value}, ${document.getElementById('numero').value}, ${document.getElementById('bairro').value} - ${document.getElementById('cidade').value})` : "Retirada (Av. Bento Gonçalves, 4321)";
+            let msg = `*PEDIDO - CACHAÇA DO TIO NAN*\n\n👤 *Cliente:* ${nome}\n📦 *Itens:* \n`;
             cart.forEach(i => msg += `✅ ${i.name} (x${i.qtd})\n`);
-            msg += `\n🛵 Entrega: ${infoEntrega}\n💳 Pagamento: ${pag}\n💰 TOTAL: ${document.getElementById('cart-total').innerText}`;
+            msg += `\n🛵 *Entrega:* ${infoEntrega}\n💳 *Pagamento:* ${pag}\n💰 *TOTAL:* ${document.getElementById('cart-total').innerText}`;
             window.open(`https://wa.me/5551989067003?text=${encodeURIComponent(msg)}`);
         }
         loadProducts();
